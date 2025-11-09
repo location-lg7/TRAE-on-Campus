@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>我们的网站</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <div class="logo">
+                <i class="fas fa-home"></i>
+                <span>我们</span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#family-members"><i class="fas fa-users"></i> 我们的成员</a></li>
+                <li><a href="#photo-albums"><i class="fas fa-images"></i> 相册集</a></li>
+                <li><a href="#achievements"><i class="fas fa-trophy"></i> 成就打卡</a></li>
+                <li><a href="#family-activities"><i class="fas fa-calendar-alt"></i> 我们的活动</a></li>
+                <li><a href="#family-timeline"><i class="fas fa-history"></i> 我们一起走过的时间</a></li>
+            </ul>
+            <!-- 协作分享操作 -->
+            <div class="collab-actions" style="display:flex;gap:8px;align-items:center;">
+                <span id="roomIndicator" style="font-size: 0.9em; color: #666;">房间ID：<span id="currentRoomId">-</span></span>
+                <button class="btn-secondary" id="newRoomBtn" title="创建一个新的房间链接">新建协作房间</button>
+                <button class="btn-secondary" id="shareLinkBtn" title="复制当前协作链接">复制协作链接</button>
+            <button class="btn-secondary" id="changeBgBtn" title="换一张更贴近我们的背景">换个背景</button>
+            </div>
+            <button class="mobile-menu-btn">
+                <i class="fas fa-bars"></i>
+            </button>
+        </nav>
+    </header>
+
+    <main>
+        <!-- 首页轮播 -->
+        <section class="hero">
+            <div class="hero-content">
+                <h1>欢迎来到我们的网站</h1>
+                <p>记录美好时光，珍藏美好回忆</p>
+                <div class="quick-actions">
+            <button class="btn-primary" id="addMemberBtn">邀请一位成员加入</button>
+                    <button class="btn-secondary" id="addPhotoBtn">上传</button>
+            <button class="btn-secondary" id="changeHeroBgBtn">换个背景</button>
+                    <input type="file" id="heroBackgroundFile" accept="image/*" style="display:none" />
+                </div>
+            </div>
+        </section>
+
+        <!-- 家庭成员 -->
+        <section id="family-members" class="section">
+            <div class="container">
+                <h2 class="section-title">
+                    <i class="fas fa-users"></i> 我们的成员
+                </h2>
+                <div class="members-grid" id="membersContainer">
+                    <!-- 成员卡片将通过JavaScript动态生成 -->
+                    <div class="empty-state">
+                        <i class="fas fa-user-plus fa-4x"></i>
+                        <p>还没有添加成员</p>
+                        <button class="btn-primary" id="addFirstMemberBtn">添加第一个成员</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 相册集 -->
+        <section id="photo-albums" class="section">
+            <div class="container">
+                <h2 class="section-title">
+                    <i class="fas fa-images"></i> 相册集
+                </h2>
+                <div class="album-tabs">
+                    <button class="tab-btn active" data-tab="all">全部照片</button>
+                    <button class="tab-btn" data-tab="birthday">生日照片</button>
+                    <button class="tab-btn" data-tab="holiday">节日照片</button>
+                    <button class="tab-btn" data-tab="activity">活动照片</button>
+                </div>
+                <div class="photos-grid" id="photosContainer">
+                    <!-- 照片/视频将通过JavaScript动态生成 -->
+                    <div class="empty-state">
+                        <i class="fas fa-camera fa-4x"></i>
+                        <p>还没有上传</p>
+                        <button class="btn-primary" id="uploadFirstPhotoBtn">上传第一条</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 成就打卡 -->
+        <section id="achievements" class="section">
+            <div class="container">
+                <h2 class="section-title">
+                    <i class="fas fa-trophy"></i> 成就打卡
+                </h2>
+                <div class="achievements-header">
+                    <button class="btn-primary" id="addAchievementBtn">添加成就</button>
+                </div>
+                <div class="achievements-list" id="achievementsContainer">
+                    <!-- 成就项目将通过JavaScript动态生成 -->
+                    <div class="empty-state">
+                        <i class="fas fa-star fa-4x"></i>
+                        <p>还没有添加成就记录</p>
+                        <button class="btn-primary" id="addFirstAchievementBtn">添加第一个成就</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 家庭活动 -->
+        <section id="family-activities" class="section">
+            <div class="container">
+                <h2 class="section-title">
+                    <i class="fas fa-calendar-alt"></i> 我们的活动
+                </h2>
+                <div class="activities-header">
+                    <button class="btn-primary" id="addActivityBtn">添加活动</button>
+                </div>
+                <div class="activities-list" id="activitiesContainer">
+                    <!-- 活动将通过JavaScript动态生成 -->
+                    <div class="empty-state">
+                        <i class="fas fa-calendar-check fa-4x"></i>
+                        <p>还没有添加活动记录</p>
+                        <button class="btn-primary" id="addFirstActivityBtn">一起计划第一场活动</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 家庭时间线 -->
+        <section id="family-timeline" class="section">
+            <div class="container">
+                <h2 class="section-title">
+                    <i class="fas fa-history"></i> 我们一起走过的时间
+                </h2>
+                <div class="timeline-filters" style="display:flex;gap:12px;justify-content:center;margin-bottom:16px;">
+                    <select id="timelineYearFilter" class="filter-select">
+                        <option value="all">全部年份</option>
+                    </select>
+                    <select id="timelineTypeFilter" class="filter-select">
+                        <option value="all">全部类型</option>
+                        <option value="photo">照片</option>
+                        <option value="achievement">成就</option>
+                        <option value="activity">活动</option>
+                    </select>
+                </div>
+                <div class="timeline" id="timelineContainer">
+                    <!-- 时间线事件将通过JavaScript动态生成 -->
+                    <div class="empty-state">
+                        <i class="fas fa-clock fa-4x"></i>
+                        <p>还没有一起走过的事件</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 家庭共享日历 -->
+        <section id="shared-calendar" class="section">
+            <div class="container">
+                <h2 class="section-title">
+                    <i class="fas fa-calendar"></i> 我们的共享日历
+                </h2>
+                <div id="calendarContainer" class="calendar-container">
+                    <!-- 日历和即将到来的事件将通过JavaScript渲染 -->
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 我们的网站. 记录美好时光，珍藏美好回忆.</p>
+        </div>
+    </footer>
+
+    <!-- 模态框 -->
+    <div class="modal" id="memberModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>邀请一位成员加入</h3>
+                <button class="close-btn">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="memberForm">
+                    <div class="form-group">
+                        <label for="memberName">姓名</label>
+                        <input type="text" id="memberName" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="memberBirthday">生日</label>
+                        <input type="date" id="memberBirthday" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="memberRole">角色</label>
+                        <select id="memberRole">
+                            <option value="爸爸">爸爸</option>
+                            <option value="妈妈">妈妈</option>
+                            <option value="儿子">儿子</option>
+                            <option value="女儿">女儿</option>
+                            <option value="爷爷">爷爷</option>
+                            <option value="奶奶">奶奶</option>
+                            <option value="外公">外公</option>
+                            <option value="外婆">外婆</option>
+                            <option value="其他">其他</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="memberDescription">个人简介</label>
+                        <textarea id="memberDescription" rows="3"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="memberAvatar">头像</label>
+                        <input type="file" id="memberAvatar" accept="image/*">
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-secondary close-modal">取消</button>
+                <button class="btn-primary" id="saveMemberBtn">保存</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal" id="photoModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>上传</h3>
+                <button class="close-btn">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="photoForm">
+                    <div class="form-group">
+                        <label for="photoFile">选择文件（照片或视频）</label>
+                        <input type="file" id="photoFile" accept="image/*,video/*" multiple required>
+                        <small>可一次选择多个文件进行批量上传</small>
+                    </div>
+                    <div class="form-group">
+                        <label for="photoType">类型</label>
+                        <select id="photoType">
+                            <option value="birthday">生日</option>
+                            <option value="holiday">节日</option>
+                            <option value="activity">活动</option>
+                            <option value="daily">日常碎片</option>
+                            <option value="growth">成长记录</option>
+                            <option value="travel">旅行足迹</option>
+                            <option value="other">其他</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="photoDate">日期</label>
+                        <input type="date" id="photoDate" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="photoDescription">描述</label>
+                        <textarea id="photoDescription" rows="3" placeholder="记录这段回忆的故事..."></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="photoTags">标签</label>
+                        <input type="text" id="photoTags" placeholder="例如：#爸爸做的红烧肉 #弟弟毕业典礼">
+                        <small>用空格或逗号分隔多个标签</small>
+                    </div>
+                    <div class="form-group">
+                        <label for="photoMembers">相关成员</label>
+                        <select id="photoMembers" multiple>
+                            <!-- 将通过JavaScript动态填充 -->
+                        </select>
+                        <small>按住Ctrl/Cmd可多选</small>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-secondary close-modal">取消</button>
+                <button class="btn-primary" id="savePhotoBtn">上传</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 家庭留言板 -->
+    <section id="message-board" class="section">
+        <div class="container">
+            <h2 class="section-title">
+                <i class="fas fa-comments"></i> 我们的留言板 / 心声
+            </h2>
+            <div class="message-form">
+                <div class="form-group">
+                    <label for="messageAuthor">署名（可留空匿名）</label>
+                    <input type="text" id="messageAuthor" placeholder="例如：妈妈、小明或匿名">
+                </div>
+                <div class="form-group">
+                    <label for="messageContent">留言内容</label>
+                    <textarea id="messageContent" rows="3" placeholder="写下想说的话..."></textarea>
+                </div>
+                <div class="form-group">
+                    <button class="btn-primary" id="postMessageBtn">发布留言</button>
+                </div>
+            </div>
+            <div id="messagesContainer" class="messages-container">
+                <!-- 留言列表将通过JavaScript渲染 -->
+            </div>
+        </div>
+    </section>
+
+    <div class="modal" id="achievementModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>添加成就</h3>
+                <button class="close-btn">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="achievementForm">
+                    <div class="form-group">
+                        <label for="achievementTitle">成就名称</label>
+                        <input type="text" id="achievementTitle" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="achievementMember">相关成员</label>
+                        <select id="achievementMember">
+                            <!-- 将通过JavaScript动态填充 -->
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="achievementDate">完成日期</label>
+                        <input type="date" id="achievementDate" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="achievementDescription">成就描述</label>
+                        <textarea id="achievementDescription" rows="3" placeholder="描述这个成就的内容..."></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="achievementImage">相关照片</label>
+                        <input type="file" id="achievementImage" accept="image/*">
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-secondary close-modal">取消</button>
+                <button class="btn-primary" id="saveAchievementBtn">保存</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal" id="activityModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>一起计划一场活动</h3>
+                <button class="close-btn">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="activityForm">
+                    <div class="form-group">
+                        <label for="activityTitle">活动名称</label>
+                        <input type="text" id="activityTitle" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="activityDate">活动日期</label>
+                        <input type="date" id="activityDate" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="activityLocation">活动地点</label>
+                        <input type="text" id="activityLocation">
+                    </div>
+                    <div class="form-group">
+                        <label for="activityDescription">活动描述</label>
+                        <textarea id="activityDescription" rows="3" placeholder="描述这次活动的内容..."></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="activityMembers">参与成员</label>
+                        <select id="activityMembers" multiple>
+                            <!-- 将通过JavaScript动态填充 -->
+                        </select>
+                        <small>按住Ctrl/Cmd可多选</small>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-secondary close-modal">取消</button>
+                <button class="btn-primary" id="saveActivityBtn">保存</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal" id="photoViewModal">
+        <div class="modal-content large">
+            <div class="modal-header">
+                <h3 id="photoViewTitle">照片查看</h3>
+                <button class="close-btn">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="photo-view-container">
+                    <img id="photoViewImage" src="" alt="照片" class="large-photo">
+                    <video id="photoViewVideo" src="" class="large-video" controls style="display:none"></video>
+                    <div class="photo-info">
+                        <p id="photoViewDescription"></p>
+                        <p id="photoViewDate"></p>
+                        <p id="photoViewMembers"></p>
+                        <!-- 照片留言区 -->
+                        <div class="message-form" style="margin-top: 1rem;">
+                            <div class="form-group">
+                                <label for="photoMessageAuthor">署名（可留空匿名）</label>
+                                <input type="text" id="photoMessageAuthor" placeholder="例如：妈妈、小明或匿名">
+                            </div>
+                            <div class="form-group">
+                                <label for="photoMessageContent">留言内容</label>
+                                <textarea id="photoMessageContent" rows="3" placeholder="关于这段回忆的感想..."></textarea>
+                            </div>
+                            <div class="form-group">
+                                <button class="btn-primary" id="postPhotoMessageBtn">发布留言</button>
+                            </div>
+                        </div>
+                        <div id="photoMessagesContainer" class="messages-container"></div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-secondary close-modal">关闭</button>
+            </div>
+        </div>
+    </div>
+
+        <!-- 更换背景图模态框 -->
+        <div class="modal" id="backgroundModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>换一张更贴近我们的背景</h3>
+                <button class="close-btn">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="backgroundForm">
+                    <div class="form-group">
+                <label for="backgroundFile">选择一张更贴近我们的背景</label>
+                        <input type="file" id="backgroundFile" accept="image/*" required>
+                        <small>建议横向大图，系统会自动压缩适配</small>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-secondary close-modal">取消</button>
+                <button class="btn-primary" id="saveBackgroundBtn">应用这个背景</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 团体设置模态框 -->
+    <div class="modal" id="groupModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>创建或选择团体</h3>
+                <button class="close-btn">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="groupForm">
+                    <div class="form-group">
+                        <label for="groupNameInput">团体名称</label>
+                        <input type="text" id="groupNameInput" placeholder="例如：我们的小团队" required>
+                    </div>
+                    <div class="form-group">
+                    <label for="groupTypeSelect">关系类型</label>
+                    <select id="groupTypeSelect" required>
+                            <option value="company">公司</option>
+                        <option value="family">我们的圈子（家庭）</option>
+                            <option value="couple">情侣</option>
+                            <option value="friends">朋友</option>
+                        </select>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-secondary close-modal">取消</button>
+                <button class="btn-primary" id="createGroupBtn">创建团体</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <!-- Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/9.15.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.15.0/firebase-database-compat.js"></script>
+    <!-- 实时多人编辑功能 -->
+    <script src="firebase.js"></script>
+  </body>
+</html>
